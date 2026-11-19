@@ -32,10 +32,10 @@ python3 quickstarts/peer_id.py golden.json
 
 ## What it is
 
-- `SPEC.md`: the normative specification, v0.1.33 (draft); §9.3 records what each implementation still lacks.
+- `SPEC.md`: the normative specification, v0.1.35 (draft); §9.3 records what each implementation still lacks.
 - `TECH-SPEC.md`: what the reference implementation puts on the wire, byte by byte, and the algorithm behind each operation.
 - `REALM.md` and `REGISTRY.md`: how a realm's apps reach a fleet, and the registry of open values.
-- `golden.json`: 293 golden vectors to reproduce exactly, hostile `adv_*` inputs included, which a conforming reader refuses.
+- `golden.json`: 323 golden vectors to reproduce exactly, hostile `adv_*` inputs included, which a conforming reader refuses; `audit-vectors.json` holds the trie of SPEC annex I.6 (`wire.ae=2`): stream hashes, node fingerprints and preimages of known sets, and descent transcripts.
 - [About](docs/about.md) describes every file of the repository.
 
 ## Add it to your build
@@ -54,7 +54,7 @@ Nothing to compile: copy `golden.json` into your implementation's test resources
 The specification **text** (`SPEC.md`, `TECH-SPEC.md`, `REALM.md`, `REGISTRY.md`, this README and the documents in
 `docs/`) is licensed under
 [Creative Commons Attribution-NoDerivatives 4.0 International](LICENSE) (CC BY-ND 4.0). The
-golden vectors (`golden.json`, `golden-examples.json`, `negentropy-vectors.json`), the sync script, the quick start's
+golden vectors (`golden.json`, `golden-examples.json`, `negentropy-vectors.json`, `audit-vectors.json`), the sync script, the quick start's
 programs, and the code and data **samples** embedded in the documents are
 under the [Apache License 2.0](LICENSE-SAMPLES-APACHE-2.0), so you can copy, vendor and adapt
 them freely.
