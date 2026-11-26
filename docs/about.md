@@ -14,7 +14,7 @@ implementation, is free and unconditional. [NOTICE.md](../NOTICE.md) states the 
 
 | File | What it is |
 | --- | --- |
-| `SPEC.md` | The normative specification (v0.1.37, draft): identity, peering, discovery, the replicated space, capabilities, the programming model, security, the wire encoding. Java, Python, TypeScript, and Ruby conform to v0.1.33, and SPEC §9.3 records what each still lacks and where the Rust peer stands. v0.1.33 adds the open A2UI records (§6.1a.7), application documents whose vectors live in `agentspaces-a2ui`, and writes down the gossip repair and version-graph rules of 2026-11-09 and 10 (§5.3, §9.4, §11a.4, annex H). |
+| `SPEC.md` | The normative specification (v0.1.38, draft): identity, peering, discovery, the replicated space, capabilities, the programming model, security, the wire encoding. Java, Python, TypeScript, and Ruby conform to v0.1.33, and SPEC §9.3 records what each still lacks and where the Rust peer stands. v0.1.33 adds the open A2UI records (§6.1a.7), application documents whose vectors live in `agentspaces-a2ui`, and writes down the gossip repair and version-graph rules of 2026-11-09 and 10 (§5.3, §9.4, §11a.4, annex H). |
 | `TECH-SPEC.md` | What the reference implementation puts on the wire, byte by byte, and which algorithm runs behind each operation; §1.5 defines conformance and §10 is the checklist a new implementation follows. |
 | `REALM.md` | How an Embabel realm's apps, types, producers, APIs, and prompts reach a fleet, and what an `AppCard` with `origin.system` `realm` promises (§5, normative with SPEC v0.1.32). |
 | `REGISTRY.md` | The registry of open values: `AppCard.origin` systems and their `attrs` keys, and the well-known `AppCard.formats` entries, with the rule for adding a value. |

@@ -32,7 +32,7 @@ python3 quickstarts/peer_id.py golden.json
 
 ## What it is
 
-- `SPEC.md`: the normative specification, v0.1.37 (draft); §9.3 records what each implementation still lacks.
+- `SPEC.md`: the normative specification, v0.1.38 (draft); §9.3 records what each implementation still lacks.
 - `TECH-SPEC.md`: what the reference implementation puts on the wire, byte by byte, and the algorithm behind each operation.
 - `REALM.md` and `REGISTRY.md`: how a realm's apps reach a fleet, and the registry of open values.
 - `golden.json`: 323 golden vectors to reproduce exactly, hostile `adv_*` inputs included, which a conforming reader refuses; `audit-vectors.json` holds the trie of SPEC annex I.6 (`wire.ae=2`): stream hashes, node fingerprints and preimages of known sets, and descent transcripts.
