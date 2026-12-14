@@ -12,8 +12,8 @@ copies=(
   "$root/agentspaces-python/tests/golden.json"
   "$root/agentspaces-typescript/test/golden.json"
   "$root/agentspaces-rb/gems/agentspaces/test/golden.json"
-  "$root/agentspaces-rust/crates/agentspaces-wire/tests/golden.json"
 )
+# agentspaces-rust is deliberately absent: its team re-copies by hand (see the header; owner, 2026-12-14)
 for c in "${copies[@]}"; do
   mkdir -p "$(dirname "$c")"
   cp "$src" "$c"

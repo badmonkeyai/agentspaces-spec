@@ -1,12 +1,12 @@
 # AgentSpaces registry of open values
 
-**Written for:** implementers who write or read an `AppCard`'s `origin` and `formats`, and anyone who wants to add a value.
+**Written for:** implementers who write or read an `AppCard`'s `origin` and `formats`, a data card's `renderings`, or an AssetCard's query `parameters`, and anyone who wants to add a value.
 
 | | |
 |---|---|
-| Document | `agentspaces-spec/REGISTRY.md`, revision 4, 2026-11-11 |
-| Status | The registry starts with SPEC v0.1.32. Revision 1 (2026-11-09) opens it. Revision 2 (2026-11-09) states that no origin system fixes a kind, and registers the system `console` for the apps a console drafts. Revision 3 (2026-11-10) points each protocol citation at `SPEC.md` and changes no value. Revision 4 (2026-11-11), with SPEC v0.1.33 and `REALM.md` revision 4, registers the `realm` keys `realm.commit` and `realm.digest` in place of the proposed `realm.bundle`. |
-| Scope | `AppCard.origin.system`, the `origin.attrs` keys of each system, and the well-known entries of `AppCard.formats` (SPEC §6.1a.2) |
+| Document | `agentspaces-spec/REGISTRY.md`, revision 5, 2026-12-14 |
+| Status | The registry starts with SPEC v0.1.32. Revision 1 (2026-11-09) opens it. Revision 2 (2026-11-09) states that no origin system fixes a kind, and registers the system `console` for the apps a console drafts. Revision 3 (2026-11-10) points each protocol citation at `SPEC.md` and changes no value. Revision 4 (2026-11-11), with SPEC v0.1.33 and `REALM.md` revision 4, registers the `realm` keys `realm.commit` and `realm.digest` in place of the proposed `realm.bundle`. Revision 5 (2026-12-14), with SPEC v0.1.39, adds the renderings of a data card (§5) and the query parameter convention (§6). |
+| Scope | `AppCard.origin.system`, the `origin.attrs` keys of each system, and the well-known entries of `AppCard.formats` (SPEC §6.1a.2); the renderings a data card lists in `access.renderings`, and the query parameters an AssetCard lists in `access.parameters` (SPEC §6.1a) |
 
 ## 1. The lists are open
 
@@ -75,3 +75,40 @@ An app's A2UI catalogs belong in `ui.catalogIds` (SPEC §6.1a.2). A writer does 
 4. Once the maintainers merge the row, the value counts as registered. No implementation changes, because readers already accept it.
 
 The maintainers never delete a row. They mark a row *deprecated* and name its replacement, so a reader keeps understanding old cards.
+
+## 5. Data card renderings
+
+A data card (SPEC §6.1a) lists the forms of its schema bundle in `access.renderings`, a comma list with the canonical form first. The canonical form is JSON Schema 2020-12, and its digest is the card's. Every other form is derived from it, so adding a form never changes the type. A reader that does not know a form ignores it.
+
+| Entry | Form | Release |
+|---|---|---|
+| `application/schema+json` | JSON Schema 2020-12, the canonical form (draft-bhutton-json-schema-01) | required |
+| `application/ld+json` | a JSON-LD 1.1 context that maps each property to an IRI under the schema's IRI | release 1 |
+| `java` | Java source: one record per object type | optional |
+| `typescript` | TypeScript source: one type per object type | optional |
+| `text/turtle` | RDF/OWL classes and properties with SHACL shapes, in Turtle | later |
+| `xsd` | an XML Schema 1.1 document | later |
+| `application/vnd.apache.avro+json` | an Avro schema in JSON | later |
+
+A form joins as §4 describes. A media type is preferred where IANA lists one; a short token names a programming language's source.
+
+## 6. The query parameter convention
+
+An AssetCard declares the query parameters its provider supports in `access.parameters`, a comma list. A provider declares only the subset it supports, and an asker sends only parameters the card declares. Values are text. A list is comma separated, and `\,` stands for a comma inside an item. The convention adds nothing to the wire: the parameters travel in `DataQuery.parameters` as any parameters do.
+
+| Parameter | Meaning |
+|---|---|
+| `where.<field>` | equality |
+| `where.<field>.in` | the field equals one of the listed values |
+| `where.<field>.ne` | inequality |
+| `where.<field>.gt`, `.gte`, `.lt`, `.lte` | comparison, by the field's schema type |
+| `where.<field>.contains` | case-insensitive substring, on text fields |
+| `sort` | a comma list of fields; a leading `-` sorts that field descending |
+| `limit` | the page size, capped by the provider |
+| `after` | the keyset from the previous result's `page.after` |
+| `groupBy` | a comma list of fields |
+| `metrics` | a comma list of `<op>:<field>`, where `op` is `sum`, `avg`, `min` or `max`, or `count` for the number of items |
+| `includeDeleted` | `true` returns tombstones |
+| `format` | `csv` for an export stream, where a provider supports it |
+
+A field is a property name of the asset's schema (its data card, SPEC §6.1a). A comparison reads the text as the schema type: a number as a number, a `date` or `date-time` by time, and a `decimal` by value. A provider refuses a parameter it does not support, or a value it cannot read, with the `errorCode` `unknown-parameter` or `invalid-filter`. A parameter joins this table as §4 describes.
