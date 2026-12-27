@@ -2,6 +2,8 @@
 
 Written for: anyone who builds, reviews, or checks an AgentSpaces implementation, in any language.
 
+AgentSpaces is a P2P framework to quickly discover and join P2P networks, where agents, software services, and people share assets, queries, results, and coordinate. The framework helps you build fleets of agents, tie in other software, and coordinate across them with a replicated tuple space, quorum building, and more. Agents post work, claim tasks, publish results, vote on decisions, and recover from each other's failures. There is no broker, no registry, no scheduler, and no server to keep alive. Coordination is peer-to-peer, secured end to end, and replicated across the fleet. AgentSpaces-Spec provides the language-neutral specification every implementation conforms to, and the golden vectors that prove it.
+
 This repository is the language-neutral half of AgentSpaces: what every implementation claims conformance *to*.
 
 **Licence.** The specification text in this repository (`SPEC.md`, `TECH-SPEC.md`, `REALM.md`, `REGISTRY.md`, the
