@@ -2,10 +2,23 @@
 
 Written for: anyone who writes or checks an implementation's conformance suite.
 
-`golden.json` is the full list, 293 named entries today. This page names the core entries and what each kind
-pins. SPEC annex I.3 lists the 25 entries of the v0.1.32 AppCard build, and annex I.4
+`golden.json` is the full list of golden vectors, and [the count](#the-count) says how many it holds. This page names
+the core entries and what each kind pins. SPEC annex I.3 lists the 25 entries of the v0.1.32 AppCard build, and annex I.4
 the 36 entries of PDT 2. [How the implementations use the vectors](implementations.md) shows where each suite keeps
 its copy.
+
+## The count
+
+`node tools/count-vectors.mjs` counts the top-level keys of `golden.json` and `golden-examples.json`. On 2026-12-28 it
+printed:
+
+```
+golden.json: 360 vectors, 74 of them hostile adv_* inputs
+golden-examples.json: 7 example vectors (non-normative)
+```
+
+`node tools/count-vectors.mjs --check` fails when this section no longer matches the files, so run it after the vectors
+change.
 
 ## The names
 

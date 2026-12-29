@@ -1,6 +1,6 @@
 # AgentSpaces specification and conformance kit
 
-The language-neutral half of AgentSpaces, from Bad Monkey AI: the specification every implementation claims conformance *to*, and the golden vectors that prove it. It is written for anyone who builds, reviews, or checks an AgentSpaces implementation, in any language.
+The language-neutral half of AgentSpaces, Bad Monkey AI's open-source peer-to-peer coordination framework for AI agents and services: the specification every implementation claims conformance *to*, and the golden vectors that prove it. It is written for anyone who builds, reviews, or checks an AgentSpaces implementation, in any language.
 
 ## Quick start: reproduce your first golden vector
 
@@ -35,7 +35,7 @@ python3 quickstarts/peer_id.py golden.json
 - `SPEC.md`: the normative specification, v0.1.38 (draft); §9.3 records what each implementation still lacks.
 - `TECH-SPEC.md`: what the reference implementation puts on the wire, byte by byte, and the algorithm behind each operation.
 - `REALM.md` and `REGISTRY.md`: how a realm's apps reach a fleet, and the registry of open values.
-- `golden.json`: 323 golden vectors to reproduce exactly, hostile `adv_*` inputs included, which a conforming reader refuses; `audit-vectors.json` holds the trie of SPEC annex I.6 (`wire.ae=2`): stream hashes, node fingerprints and preimages of known sets, and descent transcripts.
+- `golden.json`: the [golden vectors](docs/vectors.md#the-count) to reproduce exactly, hostile `adv_*` inputs included, which a conforming reader refuses; `audit-vectors.json` holds the trie of SPEC annex I.6 (`wire.ae=2`): stream hashes, node fingerprints and preimages of known sets, and descent transcripts.
 - [About](docs/about.md) describes every file of the repository.
 
 ## Add it to your build
@@ -44,10 +44,11 @@ Nothing to compile: copy `golden.json` into your implementation's test resources
 
 ## Where to read next
 
-1. **[The developer guide](https://www.badmonkey.ai/agentspaces/developer-guide.html#test-conformance)**: its conformance section shows how the reference implementation runs the vectors.
-2. **[The language guides](https://www.badmonkey.ai/agentspaces/developer-guide.html#other-languages)**: Python, TypeScript, Clojure, Groovy, Ruby, and Rust, each from a first agent to the capabilities.
+1. **[Conformance in the developer guide](https://badmonkey.ai/agentspaces/developer-guide-testing.html#test-conformance)**: its conformance section shows how the reference implementation runs the vectors.
+2. **[The other languages in the developer guide](https://badmonkey.ai/agentspaces/developer-guide-other-languages.html#other-languages)**: Python, TypeScript, Clojure, Groovy, Ruby, and Rust, each from a first agent to the capabilities.
 3. **[The examples](https://github.com/badmonkeyai/AgentSpaces/tree/main/examples)**: the core's numbered examples, one primitive each, several with workers in other languages.
-4. **[The documents](docs/README.md)**: everything this README leaves out, one topic per document, each with the reader it is written for.
+4. **[The AgentSpaces packages map](https://badmonkey.ai/agentspaces/packages.html)**: every open package on one page, by layer and language, with its guides and repository.
+5. **[The documents](docs/README.md)**
 
 ## License
 

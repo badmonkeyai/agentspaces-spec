@@ -5,12 +5,12 @@
 | | |
 |---|---|
 | Document | `agentspaces-spec/REALM.md`, revision 4, 2026-11-11, a companion document to `SPEC.md` |
-| Status | Informative, except §5, which is normative with SPEC v0.1.33 and which `REGISTRY.md` points to. SPEC v0.1.32 adds `origin` and `formats` to the card (§6.1a.2). Revision 1 (2026-11-09) states the relationship of AgentSpaces and Realm. Revision 2 (2026-11-09) moves the type names out of `reads` into `origin.attrs`, and records that the importer's kind `fed` is how the reference console works today, with no protocol rule behind it. Revision 3 (2026-11-10) answers the former question 1 from the Embabel Realm Specification (`embabel-worlds/realm-spec` at commit `89faba6`) in §1, states in §1, §2, and §4 the answers to the other former questions of §8 and removes §8, adds the Intent section, points each protocol citation at `SPEC.md`, corrects what §1, §2, §4, §6, and §7 said of the Embabel format, and names the console's folded document the *import document* outside §5. Revision 4 (2026-11-11), with SPEC v0.1.33, gives `origin.version` the realm's own semver, makes `realm.format` the form read and the commit of the Embabel Realm Specification the reader follows, replaces the proposed `realm.bundle` with `realm.commit` and `realm.digest`, gives each realm app card the app link `app://<realm>/<app>` of the Embabel Realm Specification, and says *import document* in §5 too. |
+| Status | Informative, except §5, which is normative with SPEC v0.1.33 and which `REGISTRY.md` points to. SPEC v0.1.32 adds `origin` and `formats` to the card (§6.1a.2). The revisions are listed under [Revision history](#revision-history). |
 | Sources | The AgentSpaces + Realm site (its `realm/` pages: `index.html`, `mapping.html`, `example.html`); the Embabel Realm Specification (`embabel-worlds/realm-spec` at commit `89faba6`); the *AgentSpaces to Realm Specification*, version 2 of 2026-11-10, the reference console's own reading of the realm format, which the site follows; the reference console's import document reader and importer and its end-to-end test of the import; `SPEC.md` §1, §6.1a.2, §6.1c (the action contract), §10; `agentspaces/embabel-agentspaces/README.md`. This document calls the console that ships the realm importer the *reference console*. |
 
 ## Intent
 
-This section is informative. AgentSpaces, Embabel, and Realm work better together. This section says how, and what this document is for.
+This section is informative.
 
 AgentSpaces runs Embabel agents as a fleet for one use case, including Embabel agents that draw on realms. Each part brings its own share:
 
@@ -178,3 +178,9 @@ A reader that finds a mismatch treats the card as an app of its kind with an unv
 
 The `claims-ops` realm of the example company Acme Insurance (`acme.example`) holds three types, four producers, one API with three operations, and two apps. Its import yields two REST connector configurations, one SQL connector configuration, and one configuration for the agent kind `claims-ops/riskScore`, which a fleet package serves. It yields one flow, `realm-claims-ops-claims-api`, with two stages (`listClaims` and `getPayment`; the API's `operation-ids` omits `orderPayment`). It yields two app cards, `claims-desk` and `ledger-view`. The `golden.json` entry `app_card_origin_formats_cbor` encodes a realm app card of the same shape under v0.1.33, with neutral names. The site's `example.html` walks the import end to end.
 
+## Revision history
+
+- Revision 1 (2026-11-09) states the relationship of AgentSpaces and Realm.
+- Revision 2 (2026-11-09) moves the type names out of `reads` into `origin.attrs`, and records that the importer's kind `fed` is how the reference console works today, with no protocol rule behind it.
+- Revision 3 (2026-11-10) answers the former question 1 from the Embabel Realm Specification (`embabel-worlds/realm-spec` at commit `89faba6`) in §1, states in §1, §2, and §4 the answers to the other former questions of §8 and removes §8, adds the Intent section, points each protocol citation at `SPEC.md`, corrects what §1, §2, §4, §6, and §7 said of the Embabel format, and names the console's folded document the *import document* outside §5.
+- Revision 4 (2026-11-11), with SPEC v0.1.33, gives `origin.version` the realm's own semver, makes `realm.format` the form read and the commit of the Embabel Realm Specification the reader follows, replaces the proposed `realm.bundle` with `realm.commit` and `realm.digest`, gives each realm app card the app link `app://<realm>/<app>` of the Embabel Realm Specification, and says *import document* in §5 too.
